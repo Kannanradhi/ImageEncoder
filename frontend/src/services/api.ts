@@ -51,8 +51,17 @@ async function safeFetch(input: string, init?: RequestInit): Promise<Response> {
   try {
     return await fetch(input, init);
   } catch {
+    const baseUrl = getApiBaseUrl();
+    const isHostedSite =
+      typeof window !== 'undefined' &&
+      !['localhost', '127.0.0.1'].includes(window.location.hostname);
+    if (isHostedSite && baseUrl.includes('localhost')) {
+      throw new Error(
+        'Live site is still pointing to http://localhost:8000. Deploy the backend/ folder (e.g. Render or Railway) and set VITE_API_BASE_URL in Netlify (or update it in Settings).'
+      );
+    }
     throw new Error(
-      `Cannot reach backend at ${getApiBaseUrl()}. Make sure the FastAPI server is running.`
+      `Cannot reach backend at ${baseUrl}. Make sure the FastAPI server is running.`
     );
   }
 }
