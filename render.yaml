@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: imagerestore-ai-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: https://imgdenoise.netlify.app,http://localhost:5173
+      - key: MODEL_PATH
+        value: models/denoise.h5
